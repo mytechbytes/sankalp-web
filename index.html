@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sankalp — Own your day. Keep the streak.</title>
+<meta name="description" content="Sankalp is a clean, offline-first task and habit tracker built with Flutter and Material You. Capture tasks in plain language, build habits that stick, and watch your streaks grow.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Roboto', 'system-ui', 'sans-serif'] },
+        colors: {
+          cream: '#FBF7F3', hair: '#EFE7DC',
+          ink: '#211B14', 'ink-soft': '#56493B', 'ink-mute': '#6B5D4D',
+          'ink-faint': '#8A7C6B', 'ink-ghost': '#A89A88',
+          sun: '#E2620A', 'sun-light': '#FF9248',
+          peach: '#FFDDB8', 'peach-ink': '#341400',
+          flame: '#F57C00', leaf: '#22A06B',
+          night: '#211B14', 'night-text': '#ECE0D3', 'night-mute': '#9A8B7B'
+        },
+        maxWidth: { wrap: '1180px' }
+      }
+    }
+  };
+</script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="bg-cream text-ink overflow-x-hidden">
+
+  <!-- ============ NAV ============ -->
+  <header class="sticky top-0 z-50 bg-cream/80 backdrop-blur-md border-b border-black/[.06]">
+    <div class="max-w-wrap mx-auto px-7 py-3.5 flex items-center gap-3.5">
+      <a href="index.html" class="flex items-center gap-3.5 text-ink no-underline">
+        <span class="w-10 h-10 rounded-xl grid place-items-center shadow-[0_6px_16px_-5px_rgba(226,98,10,.6)]" style="background:linear-gradient(135deg,#FF9248,#E2620A)">
+          <span class="msr text-[23px] text-white">local_fire_department</span>
+        </span>
+        <span class="text-[21px] font-black tracking-[-.5px]">Sankalp</span>
+      </a>
+      <div class="flex-1"></div>
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#features" class="text-[15px] font-medium text-ink-soft no-underline hover:text-ink">Features</a>
+        <a href="#habits" class="text-[15px] font-medium text-ink-soft no-underline hover:text-ink">Habits</a>
+        <a href="#contact" class="text-[15px] font-medium text-ink-soft no-underline hover:text-ink">Contact</a>
+        <a href="#download" class="text-[15px] font-medium text-ink-soft no-underline hover:text-ink">Download</a>
+        <a href="#download" class="flex items-center gap-2 bg-sun text-white px-5 py-2.5 rounded-full text-sm font-semibold no-underline shadow-[0_6px_16px_-5px_rgba(226,98,10,.5)] hover:brightness-105">
+          <span class="msr text-[18px]">download</span>Get the app
+        </a>
+      </nav>
+      <button id="nav-toggle" class="md:hidden w-10 h-10 grid place-items-center text-ink" aria-label="Menu">
+        <span class="msr-o text-[26px]">menu</span>
+      </button>
+    </div>
+    <div id="mobile-menu" class="md:hidden border-t border-black/[.06] bg-cream px-7 py-4">
+      <div class="flex flex-col gap-1">
+        <a href="#features" class="py-2.5 text-ink-soft no-underline font-medium">Features</a>
+        <a href="#habits" class="py-2.5 text-ink-soft no-underline font-medium">Habits</a>
+        <a href="#contact" class="py-2.5 text-ink-soft no-underline font-medium">Contact</a>
+        <a href="#download" class="mt-2 inline-flex items-center justify-center gap-2 bg-sun text-white px-5 py-3 rounded-full text-sm font-semibold no-underline">
+          <span class="msr text-[18px]">download</span>Get the app
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="max-w-wrap mx-auto px-7 pt-16 pb-10 flex items-center gap-10 flex-wrap">
+    <div class="flex-1 min-w-[320px]">
+      <span class="inline-flex items-center gap-2 bg-peach text-peach-ink px-[15px] py-[7px] rounded-full text-[13px] font-bold mb-6">
+        <span class="msr text-[17px] text-sun">auto_awesome</span>Built with Flutter · Material You
+      </span>
+      <h1 class="text-5xl md:text-[62px] leading-[1.04] font-black tracking-[-2px] mb-5.5 m-0">
+        Own your day.<br><span class="gradient-text">Keep the streak.</span>
+      </h1>
+      <p class="text-[19px] leading-[1.55] text-ink-soft max-w-[480px] mt-5 mb-9">
+        Sankalp turns intentions into action. Capture tasks in plain language, build habits that stick, and watch your streaks grow — beautifully, on every device.
+      </p>
+      <div class="flex items-center gap-4 flex-wrap">
+        <a href="#download" class="flex items-center gap-3 bg-black text-white px-[22px] py-3 rounded-[14px] no-underline shadow-[0_10px_28px_-10px_rgba(0,0,0,.5)] hover:brightness-110">
+          <span class="msr-o text-[30px]">play_arrow</span>
+          <span class="flex flex-col leading-[1.15]">
+            <span class="text-[11px] tracking-[.5px] opacity-85">GET IT ON</span>
+            <span class="text-[21px] font-bold tracking-[-.3px]">Google Play</span>
+          </span>
+        </a>
+        <div class="flex flex-col gap-[3px]">
+          <div class="flex gap-0.5 text-sun">
+            <span class="msr text-[18px]">star</span><span class="msr text-[18px]">star</span><span class="msr text-[18px]">star</span><span class="msr text-[18px]">star</span><span class="msr text-[18px]">star_half</span>
+          </div>
+          <div class="text-[13px] text-ink-mute font-medium">4.8 · 12k+ installs</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-none mx-auto relative">
+      <div class="absolute w-[380px] h-[380px] rounded-full top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 blur-[20px]" style="background:radial-gradient(circle,rgba(255,146,72,.32),transparent 68%)"></div>
+      <div class="relative float">
+        <div data-phone="today" data-theme="light"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- trust strip -->
+  <div class="max-w-wrap mx-auto px-7 pt-[18px] pb-16">
+    <div class="flex justify-center gap-6 sm:gap-12 flex-wrap text-ink-faint text-sm font-semibold">
+      <span class="flex items-center gap-2"><span class="msr text-[19px] text-leaf">cloud_off</span>Works offline</span>
+      <span class="flex items-center gap-2"><span class="msr text-[19px] text-leaf">lock</span>Private by design</span>
+      <span class="flex items-center gap-2"><span class="msr text-[19px] text-leaf">devices</span>Phone, tablet &amp; desktop</span>
+      <span class="flex items-center gap-2"><span class="msr text-[19px] text-leaf">payments</span>No ads, ever</span>
+    </div>
+  </div>
+
+  <!-- ============ FEATURES ============ -->
+  <section id="features" class="bg-white border-y border-black/[.05] px-7 py-[84px]">
+    <div class="max-w-wrap mx-auto">
+      <div class="text-center mb-[54px]">
+        <div class="text-[13px] font-bold tracking-[1.4px] uppercase text-sun mb-3">Everything in one place</div>
+        <h2 class="text-[32px] md:text-[42px] font-black tracking-[-1.2px] m-0">Designed to keep you moving</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-[18px]">
+        <article class="bg-cream border border-hair rounded-[22px] p-7">
+          <div class="w-[52px] h-[52px] rounded-[15px] grid place-items-center mb-[18px]" style="background:rgba(226,98,10,.12)"><span class="msr text-[27px] text-sun">bolt</span></div>
+          <h3 class="text-[19px] font-bold mb-2">Natural-language capture</h3>
+          <p class="text-[15px] leading-[1.55] text-ink-soft m-0">Type "gym tomorrow 6pm #health" and Sankalp parses the date, time and project for you. Zero friction.</p>
+        </article>
+        <article class="bg-cream border border-hair rounded-[22px] p-7">
+          <div class="w-[52px] h-[52px] rounded-[15px] grid place-items-center mb-[18px]" style="background:rgba(59,130,246,.12)"><span class="msr text-[27px]" style="color:#3B82F6">swipe</span></div>
+          <h3 class="text-[19px] font-bold mb-2">Swipe to done</h3>
+          <p class="text-[15px] leading-[1.55] text-ink-soft m-0">A quick swipe completes a task. Fluid gestures and Material motion make daily triage feel effortless.</p>
+        </article>
+        <article class="bg-cream border border-hair rounded-[22px] p-7">
+          <div class="w-[52px] h-[52px] rounded-[15px] grid place-items-center mb-[18px]" style="background:rgba(245,124,0,.14)"><span class="msr text-[27px] text-flame">local_fire_department</span></div>
+          <h3 class="text-[19px] font-bold mb-2">Habit streaks</h3>
+          <p class="text-[15px] leading-[1.55] text-ink-soft m-0">Build routines with a GitHub-style heatmap and streak counters that keep your momentum visible.</p>
+        </article>
+        <article class="bg-cream border border-hair rounded-[22px] p-7">
+          <div class="w-[52px] h-[52px] rounded-[15px] grid place-items-center mb-[18px]" style="background:rgba(168,85,247,.12)"><span class="msr text-[27px]" style="color:#A855F7">palette</span></div>
+          <h3 class="text-[19px] font-bold mb-2">Material You themes</h3>
+          <p class="text-[15px] leading-[1.55] text-ink-soft m-0">Light, dark and dynamic-color themes — Deep Ocean, Forest, Sunrise &amp; Graphite — adapt to your taste.</p>
+        </article>
+        <article class="bg-cream border border-hair rounded-[22px] p-7">
+          <div class="w-[52px] h-[52px] rounded-[15px] grid place-items-center mb-[18px]" style="background:rgba(20,184,166,.12)"><span class="msr text-[27px]" style="color:#14B8A6">devices</span></div>
+          <h3 class="text-[19px] font-bold mb-2">Truly cross-platform</h3>
+          <p class="text-[15px] leading-[1.55] text-ink-soft m-0">One Flutter codebase, native feel on phone, tablet and desktop with an adaptive navigation rail.</p>
+        </article>
+        <article class="bg-cream border border-hair rounded-[22px] p-7">
+          <div class="w-[52px] h-[52px] rounded-[15px] grid place-items-center mb-[18px]" style="background:rgba(34,160,107,.12)"><span class="msr text-[27px] text-leaf">cloud_off</span></div>
+          <h3 class="text-[19px] font-bold mb-2">Offline &amp; private</h3>
+          <p class="text-[15px] leading-[1.55] text-ink-soft m-0">Everything works without a connection. Your tasks and habits live on your device — not our servers.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREENS SHOWCASE ============ -->
+  <section class="bg-night px-7 py-[84px]">
+    <div class="max-w-wrap mx-auto">
+      <div class="text-center mb-[54px]">
+        <div class="text-[13px] font-bold tracking-[1.4px] uppercase text-sun-light mb-3">A peek inside</div>
+        <h2 class="text-[32px] md:text-[42px] font-black tracking-[-1.2px] m-0 text-night-text">Built for every part of your day</h2>
+      </div>
+      <div class="flex justify-center gap-12 flex-wrap">
+        <div class="flex flex-col items-center gap-[18px]">
+          <div data-phone="habits" data-theme="dark"></div>
+          <div class="text-center">
+            <div class="text-[18px] font-bold text-night-text">Habits</div>
+            <p class="text-sm text-night-mute mt-0.5 max-w-[240px] m-0">Streak counters and a 12-week heatmap keep momentum visible.</p>
+          </div>
+        </div>
+        <div class="flex flex-col items-center gap-[18px]">
+          <div data-phone="focus" data-theme="dark"></div>
+          <div class="text-center">
+            <div class="text-[18px] font-bold text-night-text">Focus</div>
+            <p class="text-sm text-night-mute mt-0.5 max-w-[240px] m-0">A built-in Pomodoro timer for distraction-free deep work.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HABITS HIGHLIGHT ============ -->
+  <section id="habits" class="max-w-wrap mx-auto px-7 py-[90px] flex items-center gap-16 flex-wrap">
+    <div class="flex-1 min-w-[320px]">
+      <div class="text-[13px] font-bold tracking-[1.4px] uppercase text-sun mb-3.5">Habit streaks</div>
+      <h2 class="text-[32px] md:text-[40px] font-black tracking-[-1.2px] leading-[1.1] mb-5">Don't break the chain</h2>
+      <p class="text-[18px] leading-[1.6] text-ink-soft mb-[30px] max-w-[460px]">
+        Every habit you complete lights up the grid. Watch weeks of consistency stack into a streak you won't want to lose — the gentle nudge that turns effort into identity.
+      </p>
+      <div class="flex flex-col gap-4">
+        <div class="flex gap-3 items-start">
+          <span class="msr text-2xl text-leaf flex-shrink-0">check_circle</span>
+          <div><div class="text-base font-bold">Visual consistency</div><div class="text-[14.5px] text-ink-mute leading-[1.5]">A 12-week heatmap shows exactly how steady you have been — at a glance.</div></div>
+        </div>
+        <div class="flex gap-3 items-start">
+          <span class="msr text-2xl text-leaf flex-shrink-0">check_circle</span>
+          <div><div class="text-base font-bold">Streak protection</div><div class="text-[14.5px] text-ink-mute leading-[1.5]">Friendly reminders help you hit your habit before the day ends and the chain breaks.</div></div>
+        </div>
+        <div class="flex gap-3 items-start">
+          <span class="msr text-2xl text-leaf flex-shrink-0">check_circle</span>
+          <div><div class="text-base font-bold">Weekly rhythm</div><div class="text-[14.5px] text-ink-mute leading-[1.5]">Per-habit week dots reveal your patterns so you can adjust before a slip becomes a slump.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-none bg-white border border-hair rounded-[26px] p-[30px] shadow-[0_30px_70px_-34px_rgba(40,24,8,.35)] mx-auto">
+      <div class="flex justify-between items-center mb-[22px]">
+        <div class="text-[17px] font-bold">Meditate</div>
+        <div class="flex gap-[5px] items-center bg-peach text-peach-ink rounded-full pl-[9px] pr-[13px] py-[6px] text-[15px] font-bold">
+          <span class="msr text-[19px] text-flame">local_fire_department</span>23-day streak
+        </div>
+      </div>
+      <div id="home-heat" class="flex gap-[5px]"></div>
+      <div class="flex justify-end items-center gap-1.5 mt-4 text-[12.5px] text-ink-faint">
+        Less<span id="home-heat-legend" class="flex gap-1.5"></span>More
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MEANING ============ -->
+  <section class="bg-night text-night-text px-7 py-20 text-center">
+    <div class="max-w-[720px] mx-auto">
+      <div class="text-[46px] font-black tracking-[-1px] mb-2 gradient-text">संकल्प</div>
+      <div class="text-sm tracking-[2px] uppercase text-night-mute mb-[26px]">San·kalp · noun</div>
+      <p class="text-2xl leading-[1.5] font-medium m-0">
+        A resolve. A vow you make to yourself. Sankalp is built on a simple idea — that small intentions, kept every day, become who you are.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ DOWNLOAD CTA ============ -->
+  <section id="download" class="max-w-wrap mx-auto px-7 py-[90px]">
+    <div class="rounded-[32px] px-12 py-16 text-center text-white relative overflow-hidden shadow-[0_40px_90px_-36px_rgba(226,98,10,.6)]" style="background:linear-gradient(135deg,#FF9248,#E2620A)">
+      <div class="absolute w-[300px] h-[300px] rounded-full -top-[120px] -right-[80px] bg-white/[.12]"></div>
+      <div class="absolute w-[200px] h-[200px] rounded-full -bottom-[90px] -left-[40px] bg-white/[.08]"></div>
+      <div class="relative">
+        <h2 class="text-[32px] md:text-[44px] font-black tracking-[-1.2px] mb-4">Start your first streak today</h2>
+        <p class="text-[19px] opacity-90 mb-9 max-w-[520px] mx-auto">Free to download. No account required. Your data stays on your device.</p>
+        <div class="flex justify-center gap-4 flex-wrap">
+          <a href="#download" class="flex items-center gap-3 bg-black text-white px-[26px] py-3.5 rounded-[14px] no-underline shadow-[0_12px_30px_-10px_rgba(0,0,0,.5)] hover:brightness-110">
+            <span class="msr-o text-[32px]">play_arrow</span>
+            <span class="flex flex-col leading-[1.15] text-left">
+              <span class="text-[11px] tracking-[.5px] opacity-85">GET IT ON</span>
+              <span class="text-[22px] font-bold tracking-[-.3px]">Google Play</span>
+            </span>
+          </a>
+        </div>
+        <div class="mt-[22px] text-sm opacity-85">Android 8.0+ · 14 MB</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="bg-white border-t border-black/[.05] px-7 py-[84px]">
+    <div class="max-w-wrap mx-auto flex gap-14 flex-wrap">
+      <div class="flex-1 min-w-[300px]">
+        <div class="text-[13px] font-bold tracking-[1.4px] uppercase text-sun mb-3">Get in touch</div>
+        <h2 class="text-[32px] md:text-[40px] font-black tracking-[-1.2px] leading-[1.1] mb-[18px]">Contact us</h2>
+        <p class="text-[18px] leading-[1.6] text-ink-soft mb-7 max-w-[440px]">
+          Questions, feedback, bug reports or partnership ideas — we'd love to hear from you. We read and reply to every message.
+        </p>
+        <div class="flex items-center gap-3.5 bg-cream border border-hair rounded-[18px] px-5 py-[18px]">
+          <div class="w-[54px] h-[54px] rounded-full grid place-items-center text-white font-black text-[21px] flex-shrink-0" style="background:linear-gradient(135deg,#FF9248,#E2620A)">VS</div>
+          <div>
+            <div class="text-[17px] font-bold">Vivek Singh</div>
+            <div class="text-[13.5px] text-ink-mute font-medium">Founder &amp; Developer · Sankalp</div>
+          </div>
+        </div>
+      </div>
+      <div class="flex-1 min-w-[300px] flex flex-col gap-3">
+        <a href="mailto:mytechbytes.official@gmail.com" class="flex items-center gap-4 bg-cream border border-hair rounded-[18px] px-5 py-[18px] no-underline text-ink hover:border-sun/40">
+          <div class="w-[46px] h-[46px] rounded-[13px] grid place-items-center flex-shrink-0" style="background:rgba(226,98,10,.12)"><span class="msr text-2xl text-sun">mail</span></div>
+          <div class="min-w-0"><div class="text-[12.5px] font-bold tracking-[.4px] uppercase text-ink-faint">Email</div><div class="text-base font-semibold mt-0.5 break-words">mytechbytes.official@gmail.com</div></div>
+        </a>
+        <a href="mailto:mytechbytes.official@gmail.com?subject=Sankalp%20Support" class="flex items-center gap-4 bg-cream border border-hair rounded-[18px] px-5 py-[18px] no-underline text-ink hover:border-sun/40">
+          <div class="w-[46px] h-[46px] rounded-[13px] grid place-items-center flex-shrink-0" style="background:rgba(226,98,10,.12)"><span class="msr text-2xl text-sun">support_agent</span></div>
+          <div class="min-w-0"><div class="text-[12.5px] font-bold tracking-[.4px] uppercase text-ink-faint">Support &amp; complaints</div><div class="text-base font-semibold mt-0.5 break-words">mytechbytes.official@gmail.com</div></div>
+        </a>
+        <div class="flex items-center gap-4 bg-cream border border-hair rounded-[18px] px-5 py-[18px]">
+          <div class="w-[46px] h-[46px] rounded-[13px] grid place-items-center flex-shrink-0" style="background:rgba(226,98,10,.12)"><span class="msr text-2xl text-sun">schedule</span></div>
+          <div class="min-w-0"><div class="text-[12.5px] font-bold tracking-[.4px] uppercase text-ink-faint">Response time</div><div class="text-base font-semibold mt-0.5">Within 2 business days</div></div>
+        </div>
+        <div class="flex items-center gap-4 bg-cream border border-hair rounded-[18px] px-5 py-[18px]">
+          <div class="w-[46px] h-[46px] rounded-[13px] grid place-items-center flex-shrink-0" style="background:rgba(226,98,10,.12)"><span class="msr text-2xl text-sun">public</span></div>
+          <div class="min-w-0"><div class="text-[12.5px] font-bold tracking-[.4px] uppercase text-ink-faint">Based in</div><div class="text-base font-semibold mt-0.5">India</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t border-black/[.07] px-7 pt-12 pb-8">
+    <div class="max-w-wrap mx-auto flex justify-between items-center gap-6 flex-wrap">
+      <a href="index.html" class="flex items-center gap-3 no-underline text-ink">
+        <span class="w-[34px] h-[34px] rounded-[10px] grid place-items-center" style="background:linear-gradient(135deg,#FF9248,#E2620A)"><span class="msr text-[19px] text-white">local_fire_department</span></span>
+        <span>
+          <span class="block text-base font-black tracking-[-.3px]">Sankalp</span>
+          <span class="block text-[12.5px] text-ink-faint">© <span data-year>2026</span> Sankalp. All rights reserved.</span>
+        </span>
+      </a>
+      <nav class="flex items-center gap-7">
+        <a href="privacy.html" class="text-[14.5px] font-medium text-ink-soft no-underline hover:text-ink">Privacy Policy</a>
+        <a href="index.html" class="text-[14.5px] font-medium text-ink-soft no-underline hover:text-ink">Home</a>
+        <a href="#contact" class="text-[14.5px] font-medium text-ink-soft no-underline hover:text-ink">Contact us</a>
+      </nav>
+    </div>
+    <div class="max-w-wrap mx-auto mt-3.5 pt-3 border-t border-black/[.05] text-center">
+      <p class="text-[11px] leading-[1.4] text-ink-ghost m-0">
+        Built with the assistance of AI tools. For any concerns or complaints, please <a href="#contact" class="text-ink-faint underline">contact us</a>.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/phone.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
