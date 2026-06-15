@@ -11,27 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
 
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        fontFamily: { sans: ['Roboto', 'system-ui', 'sans-serif'] },
-        colors: {
-          cream: '#FBF7F3', hair: '#EFE7DC',
-          ink: '#211B14', 'ink-soft': '#56493B', 'ink-mute': '#6B5D4D',
-          'ink-faint': '#8A7C6B', 'ink-ghost': '#A89A88',
-          sun: '#E2620A', 'sun-light': '#FF9248',
-          peach: '#FFDDB8', 'peach-ink': '#341400',
-          flame: '#F57C00', leaf: '#22A06B',
-          night: '#211B14', 'night-text': '#ECE0D3', 'night-mute': '#9A8B7B'
-        },
-        maxWidth: { wrap: '1180px' }
-      }
-    }
-  };
-</script>
-<link rel="stylesheet" href="css/styles.css">
+<script type="module" src="/js/main.js"></script>
 </head>
 
 <body class="bg-cream text-ink overflow-x-hidden">
@@ -296,7 +276,7 @@
   </section>
 
   <!-- ============ FOOTER ============ -->
-  <footer class="border-t border-black/[.07] px-7 pt-12 pb-8">
+  <footer class="border-t border-black/[.07] px-7 pt-12 pb-8" id="contact-us">
     <div class="max-w-wrap mx-auto flex justify-between items-center gap-6 flex-wrap">
       <a href="index.html" class="flex items-center gap-3 no-underline text-ink">
         <span class="w-[34px] h-[34px] rounded-[10px] grid place-items-center" style="background:linear-gradient(135deg,#FF9248,#E2620A)"><span class="msr text-[19px] text-white">local_fire_department</span></span>
@@ -318,7 +298,5 @@
     </div>
   </footer>
 
-  <script src="js/phone.js"></script>
-  <script src="js/app.js"></script>
 </body>
 </html>

@@ -1,3 +1,40 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Sankalp — design tokens (ported from the old inline
+   tailwind.config); generates bg-*, text-*, max-w-* utilities.
+   ============================================================ */
+@theme {
+  --font-sans: 'Roboto', system-ui, sans-serif;
+
+  --color-cream: #FBF7F3;
+  --color-hair: #EFE7DC;
+  --color-ink: #211B14;
+  --color-ink-soft: #56493B;
+  --color-ink-mute: #6B5D4D;
+  --color-ink-faint: #8A7C6B;
+  --color-ink-ghost: #A89A88;
+  --color-ink-body: #3D3326;
+  --color-sun: #E2620A;
+  --color-sun-light: #FF9248;
+  --color-peach: #FFDDB8;
+  --color-peach-ink: #341400;
+  --color-flame: #F57C00;
+  --color-leaf: #22A06B;
+  --color-night: #211B14;
+  --color-night-text: #ECE0D3;
+  --color-night-mute: #9A8B7B;
+
+  --container-wrap: 1180px;
+  --container-doc: 820px;
+}
+
+/* The privacy page used a lighter night-mute than the home page;
+   scope the override so both pages keep their original look. */
+body.privacy {
+  --color-night-mute: #C9BBAB;
+}
+
 /* ============================================================
    Sankalp — custom styles (beyond Tailwind utilities)
    ============================================================ */

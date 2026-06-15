@@ -11,30 +11,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
 
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        fontFamily: { sans: ['Roboto', 'system-ui', 'sans-serif'] },
-        colors: {
-          cream: '#FBF7F3', hair: '#EFE7DC',
-          ink: '#211B14', 'ink-soft': '#56493B', 'ink-mute': '#6B5D4D',
-          'ink-faint': '#8A7C6B', 'ink-ghost': '#A89A88', 'ink-body': '#3D3326',
-          sun: '#E2620A', 'sun-light': '#FF9248',
-          peach: '#FFDDB8', 'peach-ink': '#341400',
-          flame: '#F57C00', leaf: '#22A06B',
-          night: '#211B14', 'night-text': '#ECE0D3', 'night-mute': '#C9BBAB'
-        },
-        maxWidth: { wrap: '1180px', doc: '820px' }
-      }
-    }
-  };
-</script>
-<link rel="stylesheet" href="css/styles.css">
+<script type="module" src="/js/privacy.js"></script>
 </head>
 
-<body class="bg-cream text-ink">
+<body class="privacy bg-cream text-ink">
 
   <!-- NAV -->
   <header class="sticky top-0 z-50 bg-cream/80 backdrop-blur-md border-b border-black/[.06]">
@@ -212,7 +192,7 @@
         <div class="text-[20px] font-extrabold mb-[5px]">Questions about your privacy?</div>
         <div class="text-[15px] text-night-mute leading-[1.55]">We're a small team and we read every message. Reach us anytime at mytechbytes.official@gmail.com and we'll respond within two business days.</div>
       </div>
-      <a href="mailto:mytechbytes.official@gmail.com" class="bg-sun text-white px-6 py-3.5 rounded-full text-[15px] font-semibold no-underline flex items-center gap-2.5 whitespace-nowrap hover:brightness-105">
+      <a href="/index.html#contact-us" class="bg-sun text-white px-6 py-3.5 rounded-full text-[15px] font-semibold no-underline flex items-center gap-2.5 whitespace-nowrap hover:brightness-105">
         <span class="msr text-[19px]">send</span>Contact us
       </a>
     </div>
@@ -224,16 +204,15 @@
       <div class="text-[12.5px] text-ink-faint">© <span data-year>2026</span> Sankalp. All rights reserved.</div>
       <nav class="flex items-center gap-7">
         <a href="index.html" class="text-[14.5px] font-medium text-ink-soft no-underline hover:text-ink">Home</a>
-        <a href="mailto:mytechbytes.official@gmail.com" class="text-[14.5px] font-medium text-ink-soft no-underline hover:text-ink">Contact us</a>
+        <a href="/index.html#contact-us" class="text-[14.5px] font-medium text-ink-soft no-underline hover:text-ink">Contact us</a>
       </nav>
     </div>
     <div class="max-w-wrap mx-auto mt-6 pt-5 border-t border-black/[.05] text-center">
       <p class="text-[11px] leading-[1.5] text-ink-ghost m-0">
-        Built with the assistance of AI tools. For any concerns or complaints, please <a href="mailto:mytechbytes.official@gmail.com" class="text-ink-faint underline">contact us</a> at mytechbytes.official@gmail.com.
+        Built with the assistance of AI tools. For any concerns or complaints, please <a href="/index.html#contact-us" class="text-ink-faint underline">contact us</a> at mytechbytes.official@gmail.com.
       </p>
     </div>
   </footer>
 
-  <script src="js/app.js"></script>
 </body>
 </html>
