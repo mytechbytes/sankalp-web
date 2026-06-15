@@ -1,16 +1,14 @@
 pipeline {
     agent any
 
-    // NodeJS tool configured under "Manage Jenkins → Tools".
     // Build runs directly on the agent — no Docker.
-    tools {
-        nodejs 'node20'
-    }
+    // Uses the node/npm already on the agent's PATH (Node >= 18 required for Vite).
+    // The Install stage prints versions and fails clearly if they're missing.
 
     environment {
-        // ── Deploy target (single OCI server, per-branch paths) ───────────────
+        // ── Deploy target ─────────────────────────────────────────────────────
         // Host/path/URL are set per-branch in the Configure stage.
-        // nginx serves each site straight from its DEPLOY_PATH.
+        // Caddy serves the site straight from DEPLOY_PATH.
         PRODUCTION_USER = 'ubuntu'
         APP_NAME        = 'sankalp'
     }
@@ -87,6 +85,8 @@ pipeline {
             steps {
                 sh '''
                     echo "── Installing dependencies (npm ci) ──"
+                    command -v node >/dev/null 2>&1 || { echo "✗ node not found on the agent PATH — install Node >= 18 on this Jenkins agent"; exit 1; }
+                    command -v npm  >/dev/null 2>&1 || { echo "✗ npm not found on the agent PATH"; exit 1; }
                     node --version
                     npm --version
                     npm ci
