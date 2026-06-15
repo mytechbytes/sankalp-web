@@ -133,14 +133,21 @@ pipeline {
         // Stage 5: Deploy
         // Simple rsync of the built dist/ to the target's web root.
         // --delete keeps the remote an exact mirror of the build.
+        // Uses the sshUserPrivateKey binding (Credentials Binding plugin) so no
+        // SSH Agent plugin is required.
         // ─────────────────────────────────────────────────────────────────────
         stage('Deploy') {
             steps {
-                sshagent(['production-server-ssh']) {
+                withCredentials([
+                    sshUserPrivateKey(
+                        credentialsId: 'production-server-ssh',
+                        keyFileVariable: 'SSH_KEY'
+                    )
+                ]) {
                     sh '''
                         echo "── Deploying ${BUILD_TAG} to ${DEPLOY_ENV} (${TARGET_HOST}:${DEPLOY_PATH}) ──"
                         rsync -avz --delete \
-                            -e "ssh -o StrictHostKeyChecking=no -o ConnectTimeout=30" \
+                            -e "ssh -i $SSH_KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=30" \
                             dist/ \
                             ${PRODUCTION_USER}@${TARGET_HOST}:${DEPLOY_PATH}/
                         echo "✓ Deployed ${BUILD_TAG} to ${DEPLOY_ENV}"
