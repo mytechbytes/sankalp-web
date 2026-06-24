@@ -1,32 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy — Sankalp</title>
-<meta name="description" content="Sankalp's privacy policy. We are private by default: your tasks and habits stay on your device, with no ad tracking and easy data deletion.">
+---
+import Layout from '../layouts/Layout.astro';
+---
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
-
-<script type="module" src="/js/privacy.js"></script>
-</head>
-
-<body class="privacy bg-cream text-ink">
-
+<Layout
+  title="Privacy Policy — Sankalp"
+  description="Sankalp's privacy policy. We are private by default: your tasks and habits stay on your device, with no ad tracking and easy data deletion."
+  bodyClass="privacy bg-cream text-ink"
+>
   <!-- NAV -->
   <header class="sticky top-0 z-50 bg-cream/80 backdrop-blur-md border-b border-black/[.06]">
     <div class="max-w-wrap mx-auto px-7 py-3.5 flex items-center gap-3.5">
-      <a href="index.html" class="flex items-center gap-3.5 no-underline text-ink">
+      <a href="/index.html" class="flex items-center gap-3.5 no-underline text-ink">
         <span class="w-10 h-10 rounded-xl grid place-items-center shadow-[0_6px_16px_-5px_rgba(226,98,10,.6)]" style="background:linear-gradient(135deg,#FF9248,#E2620A)">
           <span class="msr text-[23px] text-white">local_fire_department</span>
         </span>
         <span class="text-[21px] font-black tracking-[-.5px]">Sankalp</span>
       </a>
       <div class="flex-1"></div>
-      <a href="index.html" class="flex items-center gap-2 text-[15px] font-semibold text-ink-soft no-underline hover:text-ink">
+      <a href="/index.html" class="flex items-center gap-2 text-[15px] font-semibold text-ink-soft no-underline hover:text-ink">
         <span class="msr-o text-[20px]">arrow_back</span>Back to home
       </a>
     </div>
@@ -203,7 +194,7 @@
     <div class="max-w-wrap mx-auto flex justify-between items-center gap-6 flex-wrap">
       <div class="text-[12.5px] text-ink-faint">© <span data-year>2026</span> Sankalp. All rights reserved.</div>
       <nav class="flex items-center gap-7">
-        <a href="index.html" class="text-[14.5px] font-medium text-ink-soft no-underline hover:text-ink">Home</a>
+        <a href="/index.html" class="text-[14.5px] font-medium text-ink-soft no-underline hover:text-ink">Home</a>
         <a href="/index.html#contact-us" class="text-[14.5px] font-medium text-ink-soft no-underline hover:text-ink">Contact us</a>
       </nav>
     </div>
@@ -214,5 +205,5 @@
     </div>
   </footer>
 
-</body>
-</html>
+  <script is:inline src="/js/app.js" defer></script>
+</Layout>

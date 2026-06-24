@@ -1,25 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sankalp — Own your day. Keep the streak.</title>
-<meta name="description" content="Sankalp is a clean, offline-first task and habit tracker built with Flutter and Material You. Capture tasks in plain language, build habits that stick, and watch your streaks grow.">
+---
+import Layout from '../layouts/Layout.astro';
+---
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
-
-<script type="module" src="/js/main.js"></script>
-</head>
-
-<body class="bg-cream text-ink overflow-x-hidden">
-
+<Layout
+  title="Sankalp — Own your day. Keep the streak."
+  description="Sankalp is a clean, offline-first task and habit tracker built with Flutter and Material You. Capture tasks in plain language, build habits that stick, and watch your streaks grow."
+  bodyClass="bg-cream text-ink overflow-x-hidden"
+>
   <!-- ============ NAV ============ -->
   <header class="sticky top-0 z-50 bg-cream/80 backdrop-blur-md border-b border-black/[.06]">
     <div class="max-w-wrap mx-auto px-7 py-3.5 flex items-center gap-3.5">
-      <a href="index.html" class="flex items-center gap-3.5 text-ink no-underline">
+      <a href="/index.html" class="flex items-center gap-3.5 text-ink no-underline">
         <span class="w-10 h-10 rounded-xl grid place-items-center shadow-[0_6px_16px_-5px_rgba(226,98,10,.6)]" style="background:linear-gradient(135deg,#FF9248,#E2620A)">
           <span class="msr text-[23px] text-white">local_fire_department</span>
         </span>
@@ -278,7 +269,7 @@
   <!-- ============ FOOTER ============ -->
   <footer class="border-t border-black/[.07] px-7 pt-12 pb-8" id="contact-us">
     <div class="max-w-wrap mx-auto flex justify-between items-center gap-6 flex-wrap">
-      <a href="index.html" class="flex items-center gap-3 no-underline text-ink">
+      <a href="/index.html" class="flex items-center gap-3 no-underline text-ink">
         <span class="w-[34px] h-[34px] rounded-[10px] grid place-items-center" style="background:linear-gradient(135deg,#FF9248,#E2620A)"><span class="msr text-[19px] text-white">local_fire_department</span></span>
         <span>
           <span class="block text-base font-black tracking-[-.3px]">Sankalp</span>
@@ -286,8 +277,8 @@
         </span>
       </a>
       <nav class="flex items-center gap-7">
-        <a href="privacy.html" class="text-[14.5px] font-medium text-ink-soft no-underline hover:text-ink">Privacy Policy</a>
-        <a href="index.html" class="text-[14.5px] font-medium text-ink-soft no-underline hover:text-ink">Home</a>
+        <a href="/privacy.html" class="text-[14.5px] font-medium text-ink-soft no-underline hover:text-ink">Privacy Policy</a>
+        <a href="/index.html" class="text-[14.5px] font-medium text-ink-soft no-underline hover:text-ink">Home</a>
         <a href="#contact" class="text-[14.5px] font-medium text-ink-soft no-underline hover:text-ink">Contact us</a>
       </nav>
     </div>
@@ -298,5 +289,6 @@
     </div>
   </footer>
 
-</body>
-</html>
+  <script is:inline src="/js/phone.js" defer></script>
+  <script is:inline src="/js/app.js" defer></script>
+</Layout>

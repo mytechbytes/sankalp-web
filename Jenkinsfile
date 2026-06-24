@@ -146,8 +146,16 @@ pipeline {
                 ]) {
                     sh '''
                         echo "── Deploying ${BUILD_TAG} to ${DEPLOY_ENV} (${TARGET_HOST}:${DEPLOY_PATH}) ──"
+
+                        # Copy the key to a space-free path: the workspace name may
+                        # contain spaces, which rsync's -e word-splitting can't handle.
+                        KEYFILE="$(mktemp /tmp/sankalp-deploy-key.XXXXXX)"
+                        trap 'rm -f "$KEYFILE"' EXIT
+                        cp "$SSH_KEY" "$KEYFILE"
+                        chmod 600 "$KEYFILE"
+
                         rsync -avz --delete \
-                            -e "ssh -i $SSH_KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=30" \
+                            -e "ssh -i $KEYFILE -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=30" \
                             dist/ \
                             ${PRODUCTION_USER}@${TARGET_HOST}:${DEPLOY_PATH}/
                         echo "✓ Deployed ${BUILD_TAG} to ${DEPLOY_ENV}"
